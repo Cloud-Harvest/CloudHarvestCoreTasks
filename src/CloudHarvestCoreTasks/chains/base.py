@@ -513,6 +513,12 @@ class BaseTaskChain(List[BaseTask]):
 
         logger.error(f'{self.redis_name}: Error running task chain {self.name}: {ex}')
 
+        if not isinstance(self.errors, list):
+            self.errors = []
+
+        # Append the error message to the errors list.
+        self.errors.append(f'{self.redis_name}: Error running task chain {self.name}: {ex}')
+
         self.results_to_silo()
         self.update_status()
 

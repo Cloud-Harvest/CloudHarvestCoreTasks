@@ -1,4 +1,4 @@
-from CloudHarvestCorePluginManager import register_definition
+from CloudHarvestCorePluginManager.decorators import register_definition
 from CloudHarvestCoreTasks.dataset import WalkableDict
 from CloudHarvestCoreTasks.tasks.base import BaseTask
 from CloudHarvestCoreTasks.exceptions import TaskError

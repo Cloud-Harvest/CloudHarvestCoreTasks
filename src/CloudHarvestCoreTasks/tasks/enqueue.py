@@ -1,4 +1,4 @@
-from CloudHarvestCorePluginManager import register_definition
+from CloudHarvestCorePluginManager.decorators import register_definition
 from CloudHarvestCoreTasks.environment import Environment
 from CloudHarvestCoreTasks.tasks.base import BaseTask
 

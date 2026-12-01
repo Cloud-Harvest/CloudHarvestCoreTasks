@@ -1,4 +1,4 @@
-from CloudHarvestCorePluginManager import register_definition
+from CloudHarvestCorePluginManager.decorators import register_definition
 from CloudHarvestCoreTasks.tasks.base import BaseDataTask, BaseFilterableTask
 from CloudHarvestCoreTasks.exceptions import TaskError
 

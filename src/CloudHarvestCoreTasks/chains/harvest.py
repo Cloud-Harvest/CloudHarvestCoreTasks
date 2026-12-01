@@ -1,4 +1,4 @@
-from CloudHarvestCorePluginManager import register_definition
+from CloudHarvestCorePluginManager.decorators import register_definition
 from CloudHarvestCoreTasks.chains.base import BaseTaskChain
 
 from typing import List, Literal

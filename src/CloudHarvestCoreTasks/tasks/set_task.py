@@ -1,5 +1,5 @@
 from CloudHarvestCoreTasks.tasks.base import BaseTask
-from CloudHarvestCorePluginManager import register_definition
+from CloudHarvestCorePluginManager.decorators import register_definition
 
 from typing import Any
 

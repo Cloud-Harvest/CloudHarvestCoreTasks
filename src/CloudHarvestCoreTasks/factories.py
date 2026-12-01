@@ -71,7 +71,7 @@ def task_chain_from_dict(template: dict, template_identifier: str = None, **kwar
     dictionary.
     """
 
-    from CloudHarvestCorePluginManager.registry import Registry
+    from CloudHarvestCorePluginManager.plugins import REGISTRY
 
     # Identify the class and configuration for the task chain.
     try:
@@ -86,9 +86,7 @@ def task_chain_from_dict(template: dict, template_identifier: str = None, **kwar
 
     # Attempt to locate the identified class in the registry.
     try:
-        chain_class = Registry.find(result_key='cls',
-                                    category='chain',
-                                    name=task_chain_registered_class_name)[0]
+        chain_class = REGISTRY.get(('chain', task_chain_registered_class_name), {}).get('definition')
 
     except IndexError:
         from CloudHarvestCoreTasks.exceptions import BaseHarvestException
@@ -139,17 +137,17 @@ def template_task_configuration(task_configuration: dict or BaseTask,
     # If the task configuration is a dictionary, extract the class name and template the configuration.
     class_name = list(task_configuration.keys())[0]
 
-    from CloudHarvestCorePluginManager.registry import Registry
+    from CloudHarvestCorePluginManager.plugins import REGISTRY
     if class_name == 'part':
         # The 'part' task is not a real task. Instead, it is a placeholder for a template of another task stored in
         # a templates/parts directory. Parts reduce toil by allowing users to create reusable templates for tasks, such
         # as the steps necessary to retrieve AWS tags using the separate list_tags_for_resource call, which involves
         # multiple steps.
-        task_class = Registry.find(result_key='cls', category='template_parts', name=task_configuration[class_name]['part_name'])[0]
+        task_class = REGISTRY.get(('template_parts', task_configuration[class_name]['part_name']), {}).get('definition')
 
     else:
         # Normal task lookup
-        task_class = Registry.find(result_key='cls', category='task', name=class_name)[0]
+        task_class = REGISTRY.get(('task', class_name), {}).get('definition')
 
     # Replace templated values in the task configuration
     from CloudHarvestCoreTasks.templating import template_object

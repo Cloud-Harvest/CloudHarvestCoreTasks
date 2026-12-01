@@ -1,4 +1,4 @@
-from CloudHarvestCorePluginManager import register_definition
+from CloudHarvestCorePluginManager.decorators import register_definition
 from CloudHarvestCoreTasks.tasks.base import BaseTask, TaskStatusCodes
 from CloudHarvestCoreTasks.exceptions import TaskTerminationError
 
@@ -92,7 +92,7 @@ class BaseTaskChain(List[BaseTask]):
         # Starting variables can be added using the `variables` parameter.
         self.variables: Dict[str, Any] = {} | (variables or {})
 
-        self.task_templates: dict or List[dict or BaseTask] = template.get('tasks', [])
+        self.task_templates = template.get('tasks', [])
 
         self.status = TaskStatusCodes.initialized
         self.pool = BaseTaskPool(chain=self,
@@ -512,6 +512,12 @@ class BaseTaskChain(List[BaseTask]):
             self.pool.terminate()
 
         logger.error(f'{self.redis_name}: Error running task chain {self.name}: {ex}')
+
+        if not isinstance(self.errors, list):
+            self.errors = []
+
+        # Append the error message to the errors list.
+        self.errors.append(f'{self.redis_name}: Error running task chain {self.name}: {ex}')
 
         self.results_to_silo()
         self.update_status()

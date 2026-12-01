@@ -1,4 +1,4 @@
-from CloudHarvestCorePluginManager import register_definition
+from CloudHarvestCorePluginManager.decorators import register_definition
 from urllib3.exceptions import MaxRetryError
 
 from CloudHarvestCoreTasks.tasks.base import BaseDataTask

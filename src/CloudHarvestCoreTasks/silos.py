@@ -289,7 +289,7 @@ def add_silo(name: str, **kwargs) -> BaseSilo:
         raise NotImplementedError(f'Unknown silo engine: {engine} for silo {name}')
 
     # Create the silo object
-    silo = silo_class[0](name=name, **kwargs)
+    silo = silo_class(name=name, **kwargs)
 
     silo.connect()
     if silo.is_connected:

@@ -147,7 +147,7 @@ def template_task_configuration(task_configuration: dict or BaseTask,
 
     else:
         # Normal task lookup
-        task_class = REGISTRY.get((class_name, task_configuration[class_name]), {}).get('definition')
+        task_class = REGISTRY.get(('task', class_name), {}).get('definition')
 
     # Replace templated values in the task configuration
     from CloudHarvestCoreTasks.templating import template_object

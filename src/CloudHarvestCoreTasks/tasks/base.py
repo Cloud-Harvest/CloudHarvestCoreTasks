@@ -327,7 +327,7 @@ class BaseTask:
                 'status': self.status
             }
 
-            return self
+        return self
 
     def _run_on_directive(self, directive: str):
         """

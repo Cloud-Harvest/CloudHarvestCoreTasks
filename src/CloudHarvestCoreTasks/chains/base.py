@@ -92,7 +92,7 @@ class BaseTaskChain(List[BaseTask]):
         # Starting variables can be added using the `variables` parameter.
         self.variables: Dict[str, Any] = {} | (variables or {})
 
-        self.task_templates: dict or List[dict or BaseTask] = template.get('tasks', [])
+        self.task_templates = template.get('tasks', [])
 
         self.status = TaskStatusCodes.initialized
         self.pool = BaseTaskPool(chain=self,

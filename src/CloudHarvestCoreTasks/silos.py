@@ -93,7 +93,7 @@ class BaseSilo:
 
         return func(**config)
 
-@register_definition('silo', 'mongo')
+@register_definition(category='silo', name='mongo')
 class MongoSilo(BaseSilo):
     from pymongo import MongoClient
 
@@ -206,7 +206,7 @@ class MongoSilo(BaseSilo):
         else:
             raise ConnectionError(f'Could not connect to the MongoDB database {self.name}.')
 
-@register_definition('silo', 'redis')
+@register_definition(category='silo', name='redis')
 class RedisSilo(BaseSilo):
     from redis import StrictRedis
 
@@ -279,10 +279,10 @@ def add_silo(name: str, **kwargs) -> BaseSilo:
     engine = kwargs['engine']
 
     # We use the Registry here in case there are plugins which support silo engines not defined in the CoreTasks repo.
-    from CloudHarvestCorePluginManager.registry import Registry
+    from CloudHarvestCorePluginManager.plugins import REGISTRY
 
     # Retrieve the class name
-    silo_class = Registry.find(result_key='cls', name=engine, category='silo')
+    silo_class = REGISTRY.get(('silo', engine), {}).get('cls')
 
     # Raise an error if the class is not found
     if not silo_class:

@@ -282,7 +282,7 @@ def add_silo(name: str, **kwargs) -> BaseSilo:
     from CloudHarvestCorePluginManager.plugins import REGISTRY
 
     # Retrieve the class name
-    silo_class = REGISTRY.get(('silo', engine), {}).get('cls')
+    silo_class = REGISTRY.get(('silo', engine), {}).get('definition')
 
     # Raise an error if the class is not found
     if not silo_class:

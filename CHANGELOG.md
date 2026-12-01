@@ -1,4 +1,9 @@
 # Changelog
+## 0.10.1
+- Updated to conform with CloudHarvestCorePluginManager 0.6.0.
+- Moved source code under `src` directory.
+- Updated Dockerfile to use Python 3.15 on Trixie.
+
 ## 0.10.0
 - Changes supporting the Azure plugin
 - Expanded `DataSet` with new methods

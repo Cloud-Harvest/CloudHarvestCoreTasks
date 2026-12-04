@@ -59,6 +59,7 @@ class BaseTask:
                  when: str = None,
                  result_to_dict_key: str = None,
                  result_to_list_with_key: str = None,
+                 safe: bool = False,
                  **kwargs):
 
         """
@@ -108,6 +109,7 @@ class BaseTask:
                 >>>     'sort': ['keyA', 'keyB:desc']           # The keys to sort the data by.
                 >>> }
             filterable_fields (List[str]): A list of fields that can be filtered by task. If not provided, all fields are considered filterable.
+            safe (bool): When true, the task will not raise an error even if it fails. This is useful for non-critical tasks that should not stop the task chain from continuing. The task will still be marked as failed, but the task chain will continue to the next task.
             when (str): A string representing a conditional argument using Jinja2 templating. If provided, the task
                 will only run if the condition evaluates to True.
             result_to_dict_key (str, optional): the results are converted to a dictionary under the specified key
@@ -132,6 +134,7 @@ class BaseTask:
         self.when = when
         self.result_to_dict_key = result_to_dict_key
         self.result_to_list_with_key = result_to_list_with_key
+        self.safe = safe
 
         # Programmatic attributes
         self.attempts = 0
@@ -442,7 +445,12 @@ class BaseTask:
         # from traceback import format_exception
         # format_exception(ex)
         # logger.error(f'{self.prefix}: {ex}')
-        TaskError(self, ex)
+        if self.safe:
+            logger.warning(f'{self.prefix}: the task failed while "safe" was enabled: {ex}')
+
+        else:
+            TaskError(self, ex)
+
         self._run_on_directive('error')
 
         return self

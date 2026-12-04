@@ -3,6 +3,7 @@
 - Updated to conform with CloudHarvestCorePluginManager 0.6.0.
 - Moved source code under `src` directory.
 - Updated Dockerfile to use Python 3.15 on Trixie.
+- Added `safe` argument to `BaseTask` which allows tasks to fail without raising an exception.
 
 ## 0.10.0
 - Changes supporting the Azure plugin
